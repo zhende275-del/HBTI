@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人类家居说明书 · HUMAN USER MANUAL</title>
+  <!-- 加载 Tailwind CSS 与现代粗黑字体 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #FAF8F5;
+      --ink: #111111;
+      --white: #FFFFFF;
+      --yellow: #FFD000;
+      --pink: #FF5C8D;
+      --purple: #8B6EFF;
+      --green: #2CE668;
+      --border-w: 2.5px;
+      --shadow-sm: 3px 3px 0px #111111;
+      --shadow-md: 5px 5px 0px #111111;
+      --shadow-lg: 9px 9px 0px #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(#111111 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 64px;
+      overflow-x: hidden;
+    }
+
+    /* 背景波普几何色块（严格复刻参考图外围构成） */
+    .deco-shape {
+      position: fixed;
+      z-index: -1;
+      border: 3px solid var(--ink);
+      pointer-events: none;
+    }
+    .deco-circle {
+      width: 240px; height: 240px; border-radius: 50%;
+      background: var(--pink); top: -35px; left: -65px;
+    }
+    .deco-yellow {
+      width: 420px; height: 340px; border-radius: 40px;
+      background: var(--yellow); bottom: -95px; left: -85px; transform: rotate(10deg);
+    }
+    .deco-purple {
+      width: 340px; height: 420px; border-radius: 36px;
+      background: var(--purple); bottom: -75px; right: -65px; transform: rotate(-9deg);
+    }
+
+    /* 主容器 */
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell { padding: 32px; }
+    }
+
+    /* 顶部导航栏 */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: var(--border-w) solid var(--ink);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 900; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; font-weight: 800; color: #555; letter-spacing: 0.04em; }
+
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* 粗野主义机械按压按钮 */
+    .nb-btn {
+      appearance: none;
+      background: var(--white);
+      color: var(--ink);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .nb-btn:hover:not(:disabled) { background: #FFFDF7; }
+    .nb-btn:active:not(:disabled), .nb-btn.active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+    .nb-btn.active { background: var(--yellow); }
+    .nb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nb-btn-yellow { background: var(--yellow); }
+    .nb-btn-yellow:hover:not(:disabled) { background: #FFE047; }
+
+    /* Hero 区域 */
+    .hero { margin-bottom: 34px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* 复刻参考图交互检索与 '+' 按钮行 */
+    .search-action-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .search-box {
+      flex: 1;
+      background: var(--white);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box span.hash { font-weight: 900; font-size: 20px; }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 15px 0;
+    }
+    .cta-plus-btn {
+      padding: 0 20px;
+      background: var(--yellow);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .cta-plus-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* 筛选栏 */
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-title { font-size: 20px; font-weight: 900; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--white);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .filter-pill:active { transform: translateY(1px); }
+    .filter-pill.active { background: var(--ink) !important; color: var(--white) !important; }
+
+    /* 文件夹卡片网格（核心视觉语言） */
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 32px 18px;
+      padding-top: 14px;
+    }
+    .folder-card {
+      position: relative;
+      background: var(--white);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 14px;
+      border-top-left-radius: 4px;
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .folder-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 8px 0px var(--ink);
+    }
+    .folder-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+    .folder-tab {
+      position: absolute;
+      top: -15px;
+      left: -2.5px;
+      height: 15px;
+      width: 90px;
+      border: var(--border-w) solid var(--ink);
+      border-bottom: none;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .icon-badge {
+      width: 52px;
+      height: 52px;
+      border: var(--border-w) solid var(--ink);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-badge svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--ink);
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card-meta { text-align: right; }
+    .code-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      margin-bottom: 4px;
+    }
+    .dim-sub { display: block; font-size: 11px; font-weight: 700; color: #555; }
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill-new {
+      background: var(--pink);
+      color: var(--white);
+      border: 1.5px solid var(--ink);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+    .card-desc { font-size: 12px; font-weight: 600; color: #444; line-height: 1.45; }
+
+    /* 测试答题面板 */
+    .quiz-panel {
+      background: var(--white);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+    .progress-bar {
+      height: 14px;
+      background: var(--bg-canvas);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-inner {
+      height: 100%;
+      background: var(--green);
+      border-right: 2px solid var(--ink);
+      transition: width 0.25s ease;
+    }
+    .q-text { font-size: 20px; font-weight: 900; margin-bottom: 20px; line-height: 1.45; }
+    .opt-grid { display: grid; gap: 14px; }
+    .opt-card {
+      text-align: left;
+      background: var(--bg-canvas);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.1s, background 0.1s, box-shadow 0.1s;
+    }
+    .opt-card:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+    .opt-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 小组统计面板 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--white);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+    .stat-num { font-size: 32px; font-weight: 900; margin: 6px 0; line-height: 1.1; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      height: 20px;
+      background: var(--bg-canvas);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-right: 2px solid var(--ink); transition: width 0.4s ease; }
+
+    /* 结果说明书弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.55);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 99;
+      overflow-y: auto;
+    }
+    .modal-mask.open { display: grid; }
+    .manual-modal {
+      background: var(--bg-canvas);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      margin: auto;
+    }
+    .manual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: var(--border-w) solid var(--ink);
+      margin-bottom: 16px;
+    }
+    .axis-list { display: grid; gap: 10px; margin: 16px 0; }
+    .axis-item {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .axis-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .axis-bar {
+      height: 10px;
+      background: #EEE;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .axis-bar-fill { height: 100%; }
+
+    /* 轻量提示条 Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--ink);
+      color: var(--white);
+      border: 2.5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .toast-box.show { transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--ink);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 外部波普撞色几何装饰 -->
+  <div class="deco-shape deco-circle"></div>
+  <div class="deco-shape deco-yellow"></div>
+  <div class="deco-shape deco-purple"></div>
+
+  <main class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">H·M</div>
+        <div>
+          <div class="brand-title">人类家居说明书</div>
+          <div class="brand-sub">HUMAN USER MANUAL · HBTI 16</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <button class="nb-btn active" id="tab-home" onclick="switchView('home')">测试首页</button>
+        <button class="nb-btn" id="tab-quiz" onclick="startQuiz()">开始检测 (16题)</button>
+        <button class="nb-btn" id="tab-dex" onclick="jumpToDex()">人格图鉴</button>
+        <button class="nb-btn" id="tab-stats" onclick="switchView('stats')">小组统计</button>
+      </nav>
+    </header>
+
+    <!-- 视图1：首页 & 图鉴 -->
+    <section id="view-home">
+      <div class="hero">
+        <div class="hero-badge">VISUAL COMMUNICATION GRADUATION PROTOTYPE</div>
+        <h1 class="hero-title">Find your object.<br>解码你的栖居人格。</h1>
+        <p class="hero-desc">
+          通过「锚定/游移 · 敞露/遮蔽 · 效用/审美 · 传统/当代」四维生活坐标，把 16 种日常家居器物建档为可检索的《人类出厂使用说明书》。
+        </p>
+
+        <!-- 复刻参考图交互检索与 '+' 按钮 -->
+        <div class="search-action-row">
+          <div class="search-box">
+            <span class="hash">#</span>
+            <input type="text" id="search-input" placeholder="输入代码或器物检索档案（如 MOUN / 电动车 / 保温杯）..." oninput="handleSearch(this.value)" />
+          </div>
+          <button class="cta-plus-btn" onclick="startQuiz()">
+            <span style="font-size:20px; line-height:1;">+</span>
+            <span>开始测试</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-bar" id="dex-anchor">
+        <h2 class="section-title">My Object Collections · 器物档案库 (16)</h2>
+        <div class="filter-group">
+          <button class="filter-pill active" onclick="setFilter('ALL', this)">全部 16 件</button>
+          <button class="filter-pill" onclick="setFilter('FO', this)" style="background:#FFF6BF;">FO 锚定敞露</button>
+          <button class="filter-pill" onclick="setFilter('FC', this)" style="background:#EAE4FF;">FC 锚定遮蔽</button>
+          <button class="filter-pill" onclick="setFilter('MO', this)" style="background:#D6FBE2;">MO 游移敞露</button>
+          <button class="filter-pill" onclick="setFilter('MC', this)" style="background:#FFE0EA;">MC 游移遮蔽</button>
+        </div>
+      </div>
+
+      <div class="folder-grid" id="folder-grid"></div>
+    </section>
+
+    <!-- 视图2：16题完整测试 -->
+    <section id="view-quiz" class="hidden">
+      <div class="section-bar">
+        <h2 class="section-title">出厂检测程序 · 16项行为采样</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="nb-btn" id="btn-prev" onclick="prevStep()">← 上一题</button>
+          <button class="nb-btn" onclick="startQuiz()">重置</button>
+        </div>
+      </div>
+
+      <div class="quiz-panel">
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:900; margin-bottom:8px;">
+          <span id="q-dim-label">采样节点 01 · 空间姿态 (F / M)</span>
+          <span id="q-counter">1 / 16</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-inner" id="q-progress" style="width:6.25%;"></div>
+        </div>
+
+        <div class="q-text" id="q-title"></div>
+        <div class="opt-grid" id="q-options"></div>
+      </div>
+    </section>
+
+    <!-- 视图3：小组统计看板 -->
+    <section id="view-stats" class="hidden">
+      <div class="section-bar">
+        <h2 class="section-title">小组调研样本统计 · DATA ARCHIVE</h2>
+        <button class="nb-btn nb-btn-yellow" onclick="startQuiz()">+ 新增一条我的测试样本</button>
+      </div>
+
+      <div class="stats-grid" id="stats-summary"></div>
+
+      <div class="quiz-panel">
+        <h3 style="font-size:16px; font-weight:900; margin-bottom:16px;">四大器物族群分布占比</h3>
+        <div id="group-bars"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>HUMAN USER MANUAL · 视觉传达设计毕业研究原型</span>
+      <span>16 OBJECT PERSONALITY ARCHETYPES</span>
+    </footer>
+  </main>
+
+  <!-- 器物出厂说明书弹窗 -->
+  <div class="modal-mask" id="manual-modal" onclick="closeModal(event)">
+    <div class="manual-modal" onclick="event.stopPropagation()">
+      <div class="manual-top">
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div class="icon-badge" id="m-icon-box" style="width:60px; height:60px; background:var(--yellow);"></div>
+          <div>
+            <span class="code-tag" id="m-code">MOUN</span>
+            <span class="code-tag" id="m-group-tag" style="background:#FFF;">游移 · 敞露</span>
+            <h3 id="m-name" style="font-size:22px; font-weight:900; margin-top:4px;">电动车 · 都市疾走体</h3>
+          </div>
+        </div>
+        <button class="nb-btn" onclick="document.getElementById('manual-modal').classList.remove('open')">✕</button>
+      </div>
+
+      <p id="m-desc" style="font-size:14px; font-weight:600; line-height:1.65; color:#222;"></p>
+
+      <!-- 四维倾向刻度 -->
+      <div class="axis-list" id="m-axes"></div>
+
+      <div style="background:var(--white); border:2px solid var(--ink); border-radius:12px; padding:12px; font-size:13px; font-weight:700; margin-bottom:16px;">
+        <div style="margin-bottom:6px;">
+          <span style="background:var(--pink); color:#fff; padding:2px 7px; border-radius:5px; border:1.5px solid #111; font-size:11px; margin-right:6px;">使用保养指南</span>
+          <span id="m-tip"></span>
+        </div>
+        <div>
+          <span style="background:var(--green); color:#111; padding:2px 7px; border-radius:5px; border:1.5px solid #111; font-size:11px; margin-right:6px;">最佳空间搭档</span>
+          <span id="m-partner"></span>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="nb-btn nb-btn-yellow" style="flex:1;" onclick="downloadPoster()">⬇ 生成并保存说明书海报 (PNG)</button>
+        <button class="nb-btn" onclick="startQuiz()">重新测试</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示条 -->
+  <div class="toast-box" id="toast-box"></div>
+
+  <!-- 隐藏画布用于生成高清分享长图 -->
+  <canvas id="poster-canvas" width="900" height="1280" style="display:none;"></canvas>
+
+  <script>
+    const OBJECTS = [
+      // FO 组：向日葵黄 #FFD000
+      { code: 'FOUT', name: '八仙桌', title: '家族秩序的中心锚点', group: 'FO', color: '#FFD000', tag: '',
+        svg: '<rect x="4" y="6" width="16" height="4" rx="1"/><path d="M6 10v9M18 10v9M6 14h12"/>',
+        desc: '四平八稳，讲究规矩与场面。无论外界怎么变，你始终是朋友圈和家庭里最可靠的主心骨，重情义且极有分寸感。',
+        tip: '偶尔允许桌面摆点无用的小玩意，不必时刻承担所有人的重量。',
+        partner: 'FOST 茶几（同频秩序派）/ MCST 棉被（刚柔互补）' },
+      { code: 'FOUN', name: '冰箱', title: '冷静克制的日常后勤官', group: 'FO', color: '#FFD000', tag: '',
+        svg: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/>',
+        desc: '外表冷静理智，内在条理分明。习惯提前规划并储备能量，不轻易情绪化，是当代生活里最让人安心的恒温器。',
+        tip: '定期清理过期情绪，别把所有人的烦恼都塞进冷冻室。',
+        partner: 'FOSN 电脑桌（理性双核）/ MCUT 保温杯（内敛恒温）' },
+      { code: 'FOST', name: '茶几', title: '懂分寸的会客雅集者', group: 'FO', color: '#FFD000', tag: '',
+        svg: '<path d="M3 9h18v3H3zM5 12v6M19 12v6M8 15h8"/>',
+        desc: '不抢风头却自带格调，擅长在日常闲谈中营造松弛感，对器物美学与东方生活仪式感有天然敏锐度。',
+        tip: '保持台面适度留白，拒绝无效社交堆砌。',
+        partner: 'FCST 大沙发（客厅黄金组合）/ MOST 收音机（复古雅集）' },
+      { code: 'FOSN', name: '电脑桌', title: '赛博数字空间架构师', group: 'FO', color: '#FFD000', tag: '',
+        svg: '<rect x="5" y="4" width="14" height="9" rx="1.5"/><path d="M3 16h18M7 16v4M17 16v4"/>',
+        desc: '扎根于数字工作台，理线整齐、审美在线。你在方寸桌面之间构建自己的效率与灵感宇宙，兼具结构思维与视觉挑剔度。',
+        tip: '每工作两小时记得起身离开工位，去真实世界吹吹风。',
+        partner: 'MOSN 电竞椅（高能拍档）/ MCUN 降噪耳机（沉浸结界）' },
+
+      // FC 组：电光紫 #8B6EFF
+      { code: 'FCUT', name: '大衣柜', title: '深藏不露的记忆收纳馆', group: 'FC', color: '#8B6EFF', tag: '',
+        svg: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M9.5 11v2M14.5 11v2"/>',
+        desc: '边界感极强，不轻易向陌生人敞开内心。所有过往经历与底牌都被你妥善折叠收好，沉默可靠，关键时刻从不掉链子。',
+        tip: '阳光晴好时记得打开柜门通风，允许信任的人走进来。',
+        partner: 'FOUT 八仙桌（传统稳重双壁）/ MCUT 保温杯（长情守护）' },
+      { code: 'FCUN', name: '洗衣机', title: '高效静音的情绪净化器', group: 'FC', color: '#8B6EFF', tag: '',
+        svg: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h2M14 6h2"/>',
+        desc: '务实且有精神洁癖，讨厌拖泥带水。再混乱的烂摊子丢给你，经过一轮高速运转就能重归清爽秩序。',
+        tip: '别把别人的污渍全揽进自己的滚筒，注意区分轻重缓急。',
+        partner: 'FOUN 冰箱（居家硬核后勤）/ MOUN 电动车（高效行动组）' },
+      { code: 'FCST', name: '大沙发', title: '温柔陷落的复古庇护所', group: 'FC', color: '#8B6EFF', tag: '',
+        svg: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2"/>',
+        desc: '拥有极强的包容力与共情力，朋友们最喜欢向你倾诉。你偏爱经典舒适的质感，拒绝生硬说教与无谓内卷。',
+        tip: '偶尔也要弹起靠垫拍拍灰，别一味承接他人的负能量。',
+        partner: 'MCSN 抱枕（灵魂伴侣）/ FOST 茶几（松弛感客厅）' },
+      { code: 'FCSN', name: '手机', title: '口袋里的全天候折叠宇宙', group: 'FC', color: '#8B6EFF', tag: 'NEW',
+        svg: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 6h2M11 18h2"/>',
+        desc: '外表克制极简，锁屏之下却藏着海量信息流与审美偏好。敏锐捕捉一切新鲜趋势，是高浓度的当代信息节点。',
+        tip: '每天留出一小时开启飞行模式，让过热的处理器降降温。',
+        partner: 'MCUN 降噪耳机（出街标配）/ FOSN 电脑桌（多屏协同）' },
+
+      // MO 组：活力绿 #2CE668
+      { code: 'MOUT', name: '折叠马扎', title: '随遇而安的街头观察家', group: 'MO', color: '#2CE668', tag: '',
+        svg: '<path d="M5 7h14M6 7l12 12M18 7L6 19"/>',
+        desc: '极度务实、毫无包袱。不管在什么场合都能迅速打开状态、融入烟火气，是最接地气、不端架子的行动派。',
+        tip: '结构虽轻巧，也要注意承重极限，别硬扛不属于你的压力。',
+        partner: 'MOUN 电动车（街头机动队）/ FOUT 八仙桌（烟火气搭档）' },
+      { code: 'MOUN', name: '电动车', title: '穿行街巷的自由续航体', group: 'MO', color: '#2CE668', tag: '',
+        svg: '<circle cx="6.5" cy="16.5" r="3"/><circle cx="17.5" cy="16.5" r="3"/><path d="M6.5 16.5L10 9h4l3.5 7.5M13 6h3"/>',
+        desc: '灵活、直接、讨厌拥堵与繁文缛节。认准目标就拧动把手出发，在城市毛细血管里永远找得到属于自己的捷径。',
+        tip: '电量低于20%请及时补能，别等到彻底断电才想起休息。',
+        partner: 'MCUN 降噪耳机（通勤自由组）/ MOUT 折叠马扎（轻装同行）' },
+      { code: 'MOST', name: '收音机', title: '漫游复古频段的浪漫电台', group: 'MO', color: '#2CE668', tag: '',
+        svg: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M7 8l9-4"/><circle cx="9" cy="13.5" r="2.5"/><path d="M14 12h3M14 15h3"/>',
+        desc: '自带怀旧滤镜与文艺气质，喜欢在流动的碎片时间里捕捉灵光与故事，总能调到别人听不见的浪漫频道。',
+        tip: '信号杂音多时不妨换个天台站一站，清晰频率自然会出现。',
+        partner: 'FOST 茶几（复古文艺派）/ MCST 棉被（深夜电台时间）' },
+      { code: 'MOSN', name: '电竞椅', title: '高能全开的先锋玩家座驾', group: 'MO', color: '#2CE668', tag: '',
+        svg: '<path d="M8 4h8l1 9H7L8 4zM6 13h12v3H6zM12 16v4M8 20h8"/>',
+        desc: '既要硬核性能也要先锋造型，进入专注状态时战斗力爆表，滑轮一蹬就能随时切换视角迎接下一局挑战。',
+        tip: '激烈操作之余记得调节腰托后仰角度，张弛有度才能持续输出。',
+        partner: 'FOSN 电脑桌（完美工位）/ FCSN 手机（先锋数码控）' },
+
+      // MC 组：珊瑚粉 #FF5C8D
+      { code: 'MCUT', name: '保温杯', title: '不动声色的长情守护者', group: 'MC', color: '#FF5C8D', tag: '',
+        svg: '<rect x="8" y="6" width="8" height="14" rx="2"/><path d="M9 6V4h6v2M8 10h8"/>',
+        desc: '不张扬、不随波逐流，把最实在的温暖牢牢锁在内部。表面波澜不惊，内心却对认定的事保持长久热忱。',
+        tip: '拧紧杯盖的同时，也别忘了偶尔倒出一点热气与人分享。',
+        partner: 'FOUN 冰箱（冷暖双全）/ FCUT 大衣柜（沉稳可靠组）' },
+      { code: 'MCUN', name: '降噪耳机', title: '一键静音的清醒独行侠', group: 'MC', color: '#FF5C8D', tag: '',
+        svg: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/>',
+        desc: '极度珍视个人精神领地，擅长用精准的边界感过滤外界噪音，在独立思考中保持超高执行效率与清醒感。',
+        tip: '过马路时记得切回通透模式，别错过身边真实的善意呼唤。',
+        partner: 'FCSN 手机（街头隐身组）/ FOSN 电脑桌（深度专注搭档）' },
+      { code: 'MCST', name: '棉被', title: '柔软包裹的旧时光织造者', group: 'MC', color: '#FF5C8D', tag: '',
+        svg: '<rect x="4" y="6" width="16" height="12" rx="3"/><path d="M4 11c4 2 12-2 16 0"/>',
+        desc: '细腻敏感、念旧重情，拥有抚平一切焦虑的温柔力量。在独处与睡眠中完成自我修复，是天生的浪漫治愈系。',
+        tip: '挑个大晴天多晒晒太阳，蓬松干燥的状态会让你更快乐。',
+        partner: 'FCST 大沙发（极致治愈系）/ MOST 收音机（温柔旧梦）' },
+      { code: 'MCSN', name: '抱枕', title: '高颜值氛围感情绪搭子', group: 'MC', color: '#FF5C8D', tag: 'NEW',
+        svg: '<path d="M5 6c4 1 10 1 14 0-1 4-1 8 0 12-4-1-10-1-14 0 1-4 1-8 0-12z"/>',
+        desc: '审美敏锐、触感温柔，随手一靠就能点亮整个空间的氛围。你懂得用小巧思取悦自己，是天生的生活美学家。',
+        tip: '别总是迎合别人的坐姿形状，随时拍拍自己恢复饱满本色。',
+        partner: 'FCST 大沙发（天然一对）/ FCSN 手机（精致潮流派）' }
+    ];
+
+    const GROUP_INFO = {
+      FO: { label: '锚定 · 敞露', color: '#FFD000', desc: '空间主心骨 · 开放秩序派' },
+      FC: { label: '锚定 · 遮蔽', color: '#8B6EFF', desc: '精神庇护所 · 内敛收纳派' },
+      MO: { label: '游移 · 敞露', color: '#2CE668', desc: '街头行动家 · 自由声场派' },
+      MC: { label: '游移 · 遮蔽', color: '#FF5C8D', desc: '随身结界师 · 贴身治愈派' }
+    };
+
+    // 16道完整维度测试题（每维度4题）
+    const QUESTIONS = [
+      { dim: '空间姿态 (F / M)', a: ['F', '周末更喜欢窝在自己熟悉的固定角落（工位/床铺）彻底充电'], b: ['M', '一到休息日就想出门走动，换个街区或咖啡馆转换心情'] },
+      { dim: '空间姿态 (F / M)', a: ['F', '做决定前习惯先锚定大方向，不喜欢频繁推翻重来'], b: ['M', '习惯边走边看，根据现场情况随时灵活调整路线'] },
+      { dim: '空间姿态 (F / M)', a: ['F', '搬家或换环境时，一定要先把核心大件安顿好才有安全感'], b: ['M', '喜欢轻量化生活，随时拎包就能适应新环境'] },
+      { dim: '空间姿态 (F / M)', a: ['F', '在团队里通常扮演稳定军心、负责收尾把关的角色'], b: ['M', '在团队里更擅长打头阵、探路子或活跃现场气氛'] },
+
+      { dim: '边界状态 (O / C)', a: ['O', '好东西和好点子习惯第一时间分享出来，喜欢热闹共鸣'], b: ['C', '更享受独自把玩和消化，只对极少数密友敞开心扉'] },
+      { dim: '边界状态 (O / C)', a: ['O', '情绪来得快去得也快，喜欢直接沟通把话说开'], b: ['C', '习惯把情绪先折叠收好，表面依然保持波澜不惊'] },
+      { dim: '边界状态 (O / C)', a: ['O', '理想的生活空间是通透开放、随时欢迎朋友来做客的'], b: ['C', '理想的生活空间必须有明确的门禁与隔断，互不打扰'] },
+      { dim: '边界状态 (O / C)', a: ['O', '遇到陌生人拼桌或搭话，通常能自然接住话题'], b: ['C', '在公共场合习惯戴上耳机或看屏幕，建立隐形结界'] },
+
+      { dim: '内核驱动 (U / S)', a: ['U', '买东西最看重顺手耐用、功能扎实，讨厌华而不实'], b: ['S', '愿意为设计感、质感与第一眼的心动氛围买单'] },
+      { dim: '内核驱动 (U / S)', a: ['U', '聊天时更习惯直奔主题、讨论具体解决办法'], b: ['S', '喜欢聊感受、审美细节以及那些“没用但浪漫”的小事'] },
+      { dim: '内核驱动 (U / S)', a: ['U', '整理桌面时优先考虑拿取顺手与动线效率'], b: ['S', '整理桌面时一定要讲究色彩搭配和视觉构图'] },
+      { dim: '内核驱动 (U / S)', a: ['U', '更希望别人夸你“靠谱、能扛事、执行力强”'], b: ['S', '更希望别人夸你“有品位、细腻、懂生活情趣”'] },
+
+      { dim: '时代气质 (T / N)', a: ['T', '偏爱经得起时间检验的经典器物、老歌与慢节奏'], b: ['N', '对新鲜数码产品、前沿视觉与高效率工具充满好奇'] },
+      { dim: '时代气质 (T / N)', a: ['T', '做事情喜欢循序渐进，相信水到渠成的厚重感'], b: ['N', '喜欢快速迭代试错，享受即时反馈带来的爽感'] },
+      { dim: '时代气质 (T / N)', a: ['T', '骨子里有一份念旧情结，舍不得丢掉有故事的老物件'], b: ['N', '定期断舍离升级装备，始终保持轻盈的当代状态'] },
+      { dim: '时代气质 (T / N)', a: ['T', '如果选一种质感代表自己，更像温润的实木或棉麻'], b: ['N', '如果选一种质感代表自己，更像哑光金属或磨砂玻璃'] }
+    ];
+
+    let currentFilter = 'ALL';
+    let searchKeyword = '';
+    let stepIndex = 0;
+    let answers = [];
+    let activeObject = OBJECTS[0];
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    // 渲染图鉴卡片
+    function renderGrid() {
+      const grid = document.getElementById('folder-grid');
+      const kw = searchKeyword.trim().toUpperCase();
+      const filtered = OBJECTS.filter(obj => {
+        const matchGroup = currentFilter === 'ALL' || obj.group === currentFilter;
+        const matchKw = !kw || obj.code.includes(kw) || obj.name.includes(kw) || obj.title.includes(kw);
+        return matchGroup && matchKw;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:32px; text-align:center; background:#FFF; border:2.5px solid #111; border-radius:14px; font-weight:800;">未检索到匹配的器物档案，试试清空关键词或切换分类。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(obj => `
+        <article class="folder-card" onclick="openManual('${obj.code}', null)">
+          <div class="folder-tab" style="background:${obj.color};"></div>
+          <div class="card-head">
+            <div class="icon-badge" style="background:${obj.color};">
+              <svg viewBox="0 0 24 24">${obj.svg}</svg>
+            </div>
+            <div class="card-meta">
+              <span class="code-tag">${obj.code}</span>
+              <span class="dim-sub">${GROUP_INFO[obj.group].label}</span>
+            </div>
+          </div>
+          <div class="card-title">
+            <span>${obj.name}</span>
+            ${obj.tag ? `<span class="pill-new">${obj.tag}</span>` : ''}
+          </div>
+          <p class="card-desc">${obj.title}</p>
+        </article>
+      `).join('');
+    }
+
+    function setFilter(group, btn) {
+      currentFilter = group;
+      document.querySelectorAll('.filter-pill').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+
+    function handleSearch(val) {
+      searchKeyword = val;
+      renderGrid();
+    }
+
+    function switchView(view) {
+      ['home', 'quiz', 'stats'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+        const tab = document.getElementById(`tab-${v}`);
+        if (tab) tab.classList.toggle('active', v === view);
+      });
+      document.getElementById('tab-dex').classList.remove('active');
+      if (view === 'stats') renderStats();
+    }
+
+    function jumpToDex() {
+      switchView('home');
+      document.getElementById('tab-home').classList.remove('active');
+      document.getElementById('tab-dex').classList.add('active');
+      document.getElementById('dex-anchor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 测试逻辑
+    function startQuiz() {
+      stepIndex = 0;
+      answers = [];
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[stepIndex];
+      document.getElementById('q-dim-label').textContent = `采样节点 ${String(stepIndex + 1).padStart(2, '0')} · ${q.dim}`;
+      document.getElementById('q-counter').textContent = `${stepIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById('q-progress').style.width = `${((stepIndex + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById('q-title').textContent = '请选择更符合你的描述';
+      document.getElementById('btn-prev').disabled = stepIndex === 0;
+
+      document.getElementById('q-options').innerHTML = `
+        <button class="opt-card" onclick="pickOption('${q.a[0]}')">
+          <span class="opt-letter">A</span>
+          <span>${q.a[1]}</span>
+        </button>
+        <button class="opt-card" onclick="pickOption('${q.b[0]}')">
+          <span class="opt-letter">B</span>
+          <span>${q.b[1]}</span>
+        </button>
+      `;
+    }
+
+    function pickOption(letter) {
+      answers[stepIndex] = letter;
+      if (stepIndex < QUESTIONS.length - 1) {
+        stepIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevStep() {
+      if (stepIndex > 0) {
+        stepIndex--;
+        renderQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      const tally = { F: 0, M: 0, O: 0, C: 0, U: 0, S: 0, T: 0, N: 0 };
+      answers.forEach(l => tally[l]++);
+      const code = [
+        tally.F >= tally.M ? 'F' : 'M',
+        tally.O >= tally.C ? 'O' : 'C',
+        tally.U >= tally.S ? 'U' : 'S',
+        tally.T >= tally.N ? 'T' : 'N'
+      ].join('');
+
+      saveRecord(code);
+      switchView('home');
+      openManual(code, tally);
+      showToast(`检测完成！已归档至 ${code} 器物说明书`);
+    }
+
+    // 打开说明书弹窗
+    function openManual(code, tally) {
+      const obj = OBJECTS.find(item => item.code === code) || OBJECTS[0];
+      activeObject = obj;
+
+      document.getElementById('m-icon-box').style.background = obj.color;
+      document.getElementById('m-icon-box').innerHTML = `<svg viewBox="0 0 24 24" style="width:32px;height:32px;stroke:#111;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round;">${obj.svg}</svg>`;
+      document.getElementById('m-code').textContent = obj.code;
+      document.getElementById('m-code').style.background = obj.color;
+      document.getElementById('m-group-tag').textContent = GROUP_INFO[obj.group].label;
+      document.getElementById('m-name').textContent = `${obj.name} · ${obj.title}`;
+      document.getElementById('m-desc').textContent = obj.desc;
+      document.getElementById('m-tip').textContent = obj.tip;
+      document.getElementById('m-partner').textContent = obj.partner;
+
+      const dims = [
+        { left: 'F 锚定扎根', right: 'M 游移灵动', pct: tally ? (tally.F / 4) * 100 : (obj.code[0] === 'F' ? 78 : 22) },
+        { left: 'O 敞露外放', right: 'C 遮蔽内敛', pct: tally ? (tally.O / 4) * 100 : (obj.code[1] === 'O' ? 75 : 25) },
+        { left: 'U 效用本位', right: 'S 审美感知', pct: tally ? (tally.U / 4) * 100 : (obj.code[2] === 'U' ? 80 : 20) },
+        { left: 'T 经典传统', right: 'N 当代新锐', pct: tally ? (tally.T / 4) * 100 : (obj.code[3] === 'T' ? 75 : 25) }
+      ];
+
+      document.getElementById('m-axes').innerHTML = dims.map(d => `
+        <div class="axis-item">
+          <div class="axis-head">
+            <span>${d.left} (${Math.round(d.pct)}%)</span>
+            <span>(${Math.round(100 - d.pct)}%) ${d.right}</span>
+          </div>
+          <div class="axis-bar">
+            <div class="axis-bar-fill" style="width:${d.pct}%; background:${obj.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('manual-modal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'manual-modal') {
+        document.getElementById('manual-modal').classList.remove('open');
+      }
+    }
+
+    // 小组统计持久化（内置安全读写降级）
+    let memoryFallback = ['MOUN', 'FCSN', 'FOUT', 'MCUN', 'FOSN', 'FCST', 'MCSN', 'FOUN', 'MOUN', 'MCUT', 'MOSN', 'FCUT'];
+
+    function getRecords() {
+      try {
+        const raw = localStorage.getItem('hbti_records_v1');
+        if (raw) return JSON.parse(raw);
+        localStorage.setItem('hbti_records_v1', JSON.stringify(memoryFallback));
+        return [...memoryFallback];
+      } catch (e) {
+        return [...memoryFallback];
+      }
+    }
+
+    function saveRecord(code) {
+      const list = getRecords();
+      list.push(code);
+      memoryFallback = list;
+      try {
+        localStorage.setItem('hbti_records_v1', JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderStats() {
+      const list = getRecords();
+      const total = list.length;
+      const groupCounts = { FO: 0, FC: 0, MO: 0, MC: 0 };
+      const objCounts = {};
